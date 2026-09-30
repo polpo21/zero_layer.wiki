@@ -33,7 +33,7 @@ Linux has dozens of package formats: `.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`, `.s
 - **Security** — SHA256 checksums + GPG signatures verified before install
 - **CVE auditing** — check packages against OSV.dev vulnerability database
 - **History & rollback** — undo any install, remove, or upgrade operation
-- **Single binary, pure Rust** — no C dependencies, no dynamic linking required
+- **Single binary, no system libraries** — written in Rust; the few native pieces (zstd, liblzma, aws-lc) are compiled in
 
 ---
 

@@ -453,15 +453,16 @@ for plugin in registry.plugins_mut() {
 
 ## Design Decisions
 
-### Single binary, no C dependencies
+### Single binary, no system libraries
 
-ZL uses pure-Rust alternatives for everything:
+ZL prefers pure-Rust crates wherever one exists:
 - **redb** instead of SQLite (no C compilation needed)
 - **elb** instead of patchelf (no external binary needed)
 - **goblin** instead of libelf (pure Rust ELF parsing)
+- **rustls** instead of OpenSSL, **zlib-rs** (via flate2) and **libbz2-rs-sys** for gzip and bzip2
 - No tokio — uses `std::thread::scope` for parallelism
 
-This means ZL compiles anywhere Rust compiles and has zero runtime dependencies.
+A few native pieces are still compiled into the binary and linked statically: `zstd-sys` (zstd), `lzma-sys` (xz) and `aws-lc-sys` (rustls' crypto provider). They are built by `cargo` from vendored sources, so ZL needs no system libraries at run time and the musl builds are fully static.
 
 ### Dynamic detection over hardcoded paths
 

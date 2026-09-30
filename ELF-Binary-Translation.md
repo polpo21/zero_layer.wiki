@@ -137,7 +137,7 @@ ZL uses `elb` — a pure-Rust patchelf alternative. It modifies ELF binaries in-
 3. Finding or creating the `.dynamic` section entries (for RUNPATH)
 4. Writing the modified binary back to disk
 
-No external tools needed. No C dependencies.
+No external tools needed: patching is done in Rust by `elb`.
 
 ---
 

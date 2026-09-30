@@ -319,7 +319,7 @@ See [[Plugin Development]] for a complete step-by-step guide.
 
 Keep these in mind when contributing:
 
-1. **Single binary, zero C deps** — use pure-Rust crates only
+1. **Single binary, no system libraries** — prefer pure-Rust crates; anything native must be vendored and statically linked
 2. **No tokio** — use `std::thread::scope` for parallelism
 3. **Dynamic detection** — never hardcode paths or assumptions
 4. **RUNPATH over RPATH** — modern standard
