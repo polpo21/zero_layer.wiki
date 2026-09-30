@@ -849,3 +849,7 @@ zl self-update
 ```
 
 Downloads the latest release binary from GitHub and replaces the current binary in-place.
+
+- Picks the build matching the running binary: `x86_64` or `aarch64`, glibc or musl.
+- Verifies the download against the release's `SHA256SUMS.txt` and refuses to install on a mismatch or a missing entry.
+- Only updates when the release is newer than the running version, so a locally built newer binary is never downgraded.

@@ -22,7 +22,7 @@ Download the latest release directly:
 ### System-wide install (requires sudo)
 
 ```bash
-curl -Lo zl https://github.com/supercosti21/zero_layer/releases/latest/download/zl-x86_64-unknown-linux-gnu
+curl -Lo zl https://github.com/polpo21/zero_layer/releases/latest/download/zl-x86_64-unknown-linux-gnu
 chmod +x zl
 sudo mv zl /usr/local/bin/
 ```
@@ -31,7 +31,7 @@ sudo mv zl /usr/local/bin/
 
 ```bash
 mkdir -p ~/.local/bin
-curl -Lo ~/.local/bin/zl https://github.com/supercosti21/zero_layer/releases/latest/download/zl-x86_64-unknown-linux-gnu
+curl -Lo ~/.local/bin/zl https://github.com/polpo21/zero_layer/releases/latest/download/zl-x86_64-unknown-linux-gnu
 chmod +x ~/.local/bin/zl
 ```
 
@@ -54,7 +54,7 @@ fish_add_path ~/.local/bin
 
 ## Option 2: Build from Source
 
-Requires **Rust 1.85+** (edition 2024).
+Requires **Rust 1.90+** (edition 2024).
 
 ### Install Rust
 
@@ -75,12 +75,12 @@ sudo dnf install rust cargo
 sudo apt install rustc cargo
 ```
 
-> **Important**: Distribution packages may ship older Rust versions. ZL requires Rust 1.85+. Use `rustup` if your distro's Rust is too old. Check with `rustc --version`.
+> **Important**: Distribution packages may ship older Rust versions. ZL requires Rust 1.90+. Use `rustup` if your distro's Rust is too old. Check with `rustc --version`.
 
 ### Clone and Build
 
 ```bash
-git clone https://github.com/supercosti21/zero_layer.git
+git clone https://github.com/polpo21/zero_layer.git
 cd zero_layer
 cargo build --release
 ```
@@ -108,7 +108,7 @@ If ZL is already installed, update to the latest version:
 zl self-update
 ```
 
-This downloads the latest release binary from GitHub and replaces the current binary in-place.
+This downloads the latest release binary for your architecture and libc (glibc or musl) from GitHub, verifies its SHA256 checksum against the release's `SHA256SUMS.txt`, and replaces the current binary in-place.
 
 ---
 

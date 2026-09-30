@@ -83,7 +83,7 @@ Linux has dozens of package formats: `.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`, `.s
 
 ## Links
 
-- [GitHub Repository](https://github.com/supercosti21/zero_layer)
-- [Releases](https://github.com/supercosti21/zero_layer/releases)
-- [Issues & Bug Reports](https://github.com/supercosti21/zero_layer/issues)
-- [License (GPL v3)](https://github.com/supercosti21/zero_layer/blob/main/LICENSE)
+- [GitHub Repository](https://github.com/polpo21/zero_layer)
+- [Releases](https://github.com/polpo21/zero_layer/releases)
+- [Issues & Bug Reports](https://github.com/polpo21/zero_layer/issues)
+- [License (MIT)](https://github.com/polpo21/zero_layer/blob/main/LICENSE)

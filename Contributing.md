@@ -20,14 +20,14 @@ This guide covers the development workflow, code style, and testing practices fo
 
 ### Prerequisites
 
-- **Rust 1.85+** (edition 2024)
+- **Rust 1.90+** (edition 2024)
 - **Git**
 - A Linux system (for testing)
 
 ### Setup
 
 ```bash
-git clone https://github.com/supercosti21/zero_layer.git
+git clone https://github.com/polpo21/zero_layer.git
 cd zero_layer
 cargo build
 cargo test
@@ -39,7 +39,7 @@ cargo test
 cargo build                  # Debug build
 cargo build --release        # Release build (optimized)
 cargo run -- <subcommand>    # Run (e.g., cargo run -- search firefox)
-cargo test                   # Run all 264 tests
+cargo test                   # Run all 357 tests
 cargo test <name>            # Run a single test by name
 cargo test -- --nocapture    # Run tests with stdout visible
 cargo clippy                 # Lint (must pass with zero warnings)
@@ -260,7 +260,7 @@ src/
     ├── diff.rs          # Version diff
     ├── audit.rs         # CVE auditing
     ├── history.rs       # History/rollback
-    └── self_update.rs   # Self-update
+    └── selfupdate.rs    # Self-update
 ```
 
 ---

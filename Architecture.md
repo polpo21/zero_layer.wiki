@@ -161,7 +161,7 @@ download_all(plan, plugins)
   Spawn up to 4 threads (thread::scope)
   Each thread:
     → plugin.download(candidate, cache_dir)
-    → Retry on failure (3 attempts, exponential backoff: 1s, 2s, 4s)
+    → Retry on failure (3 attempts, exponential backoff: waits 1s, then 2s)
     → Show progress bar (indicatif)
 ```
 

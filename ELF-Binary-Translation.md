@@ -114,6 +114,7 @@ RUNPATH respects the user's `LD_LIBRARY_PATH`, giving users control over library
 1. **Detect**: Walk the extracted package and identify all ELF files using magic bytes (`\x7fELF`)
 2. **Analyze**: Read each ELF with goblin to get current interpreter, NEEDED libs, RPATH/RUNPATH, SONAME, and machine type
 3. **Verify arch**: Check `e_machine` matches the host (warn on mismatch)
+   - **Classify**: `ET_EXEC` is an executable (static if it has no dynamic section). An `ET_DYN` is an executable if it has `DF_1_PIE` (this is how static-pie builds are recognized), or a `PT_INTERP` and no SONAME. Anything else is a shared library. The SONAME check matters because some libraries can run on their own, such as glibc's `libc.so.6`, and they must not end up on PATH.
 4. **Patch interpreter**: Use `elb` to set `PT_INTERP` to the system's dynamic linker
 5. **Patch RUNPATH**: Use `elb` to set `DT_RUNPATH` to `$ORIGIN/../lib:{zl_lib_dir}`
 

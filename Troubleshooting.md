@@ -489,7 +489,7 @@ zl self-update
 
 ### How do I report a bug?
 
-Open an issue at: https://github.com/supercosti21/zero_layer/issues
+Open an issue at: https://github.com/polpo21/zero_layer/issues
 
 Include:
 - ZL version (`zl --version`)
